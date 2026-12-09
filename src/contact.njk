@@ -1,0 +1,41 @@
+---
+layout: base.njk
+title: Contact
+description: Send Audrey a question about a piece or a custom order.
+scripts:
+  - /js/form.js
+---
+<h1>Contact</h1>
+<form class="contact-form" action="https://httpbin.org/post" method="post">
+    <p>Questions about a piece or custom order? Send me a message and I'll get back to you by email. Names can be up to 100 characters. Comments must be between 10 and 1000 characters.</p>
+
+    <div>
+        <label for="name">Name <span class="required">(required)</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" required minlength="1" maxlength="100" aria-describedby="name-error">
+    </div>
+
+    <div>
+        <label for="email">Email <span class="required">(required)</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+    </div>
+
+    <div>
+        <label for="comments">Comments <span class="required">(required)</span></label>
+        <textarea id="comments" name="comments" required minlength="10" maxlength="1000" aria-describedby="comments-error info-area"></textarea>
+    </div>
+
+    <div class="form-messages">
+        <div id="error-area" class="error-area" aria-live="polite" hidden>
+            <p id="name-error"></p>
+            <p id="email-error"></p>
+            <p id="comments-error"></p>
+        </div>
+
+        <p id="info-area" class="info-area" hidden></p>
+    </div>
+
+    <input type="hidden" name="possible_bot" value="true">
+    <input type="hidden" name="form-errors" id="form-errors">
+
+    <button type="submit">Submit</button>
+</form>

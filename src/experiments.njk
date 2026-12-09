@@ -1,0 +1,73 @@
+---
+layout: base.njk
+title: Experiments
+description: Small web experiments from building this site, including media, canvas, templates, and custom elements.
+scripts:
+  - /js/hello-world.js
+  - /js/fact-panel.js
+---
+<h1>Experiments</h1>
+<p>Small demos I built while learning web development in CSE 134B. They aren't part of the shop; each one shows a technique.</p>
+
+<section aria-labelledby="video-heading">
+    <h2 id="video-heading">Video: throwing on the wheel</h2>
+    <p>Demonstrates the <code>video</code> element with a fallback download link.</p>
+    <video controls width="480" preload="metadata">
+        <source src="/media/throwing.mp4" type="video/mp4">
+        <p>Your browser can't play this video. <a href="/media/throwing.mp4">Download it instead</a>.</p>
+    </video>
+</section>
+
+<section aria-labelledby="audio-heading">
+    <h2 id="audio-heading">Audio: studio sounds</h2>
+    <p>Demonstrates the <code>audio</code> element with a fallback download link.</p>
+    <audio controls preload="metadata">
+        <source src="/media/wheel.mp3" type="audio/mpeg">
+        <p>Your browser can't play this audio. <a href="/media/wheel.mp3">Download it instead</a>.</p>
+    </audio>
+</section>
+
+<section aria-labelledby="canvas-heading">
+    <h2 id="canvas-heading">Canvas: a granny-square grid</h2>
+    <p>Demonstrates drawing shapes with JavaScript on a <code>canvas</code>.</p>
+    <canvas id="granny-square" width="160" height="160">A 3 by 3 grid of colored squares, like a granny-square blanket.</canvas>
+    <script>
+        const canvas = document.getElementById('granny-square');
+        const ctx = canvas.getContext('2d');
+        const colors = ['#c0392b', '#f1c40f', '#2980b9'];
+        for (let row = 0; row < 3; row++) {
+            for (let col = 0; col < 3; col++) {
+                ctx.fillStyle = colors[(row + col) % 3];
+                ctx.fillRect(col * 50 + 5, row * 50 + 5, 50, 50);
+            }
+        }
+    </script>
+</section>
+
+<section aria-labelledby="template-heading">
+    <h2 id="template-heading">Template: a reusable piece card</h2>
+    <p>The markup below is inside a <code>template</code> element, so it isn't rendered until JavaScript clones it.</p>
+    <template id="piece-template">
+        <article>
+            <h3>Piece name</h3>
+            <img src="/images/placeholder.svg" alt="" width="400" height="300">
+            <p>Piece description</p>
+        </article>
+    </template>
+</section>
+
+<section aria-labelledby="custom-element-heading">
+    <h2 id="custom-element-heading">Custom element: hello-world</h2>
+    <p>Demonstrates registering a custom element. Open the browser console to see its message.</p>
+    <hello-world></hello-world>
+</section>
+
+<section class="facts-section" aria-labelledby="facts-heading">
+    <h2 id="facts-heading">Useless Facts widget</h2>
+    <p>A Web Component that fetches a random fact from a public API, with loading and error states, a retry button, and a saved compact-view preference.</p>
+    <button type="button" id="compact-toggle" aria-pressed="false" hidden>Compact View</button>
+    <fact-panel></fact-panel>
+    <noscript>
+        <p>Enable JavaScript to load live data for this widget.</p>
+    </noscript>
+</section>
