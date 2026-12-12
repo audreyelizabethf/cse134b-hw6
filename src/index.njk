@@ -2,26 +2,45 @@
 layout: base.njk
 title: Handmade Ceramics & Crochet
 description: Handmade ceramics and crochet made by Audrey Fernandez in San Diego, California
+scripts:
+  - /js/marquee.js
 ---
 <h1>Audrey's Studio</h1>
 <p>Handmade <strong>ceramics</strong> and <strong>crochet</strong> <em>made by hand</em> in San Diego, California</p>
 
 <section aria-labelledby="new-heading">
     <h2 id="new-heading">New Pieces</h2>
-    <ul class="new-pieces">
-        <li>
-            <img src="/images/placeholder.svg" alt="TODO: describe the new piece">
-            <p>TODO: Piece name</p>
-        </li>
-        <li>
-            <img src="/images/placeholder.svg" alt="TODO: describe the new piece">
-            <p>TODO: Piece name</p>
-        </li>
-        <li>
-            <img src="/images/placeholder.svg" alt="TODO: describe the new piece">
-            <p>TODO: Piece name</p>
-        </li>
-    </ul>
+    <button type="button" id="marquee-toggle" hidden>Pause scrolling</button>
+
+    {#- The newest pieces, generated from the Works collection -#}
+    {%- set newest = collections.works | reverse %}
+    <div class="marquee">
+        <div class="marquee-track">
+            <ul class="new-pieces">
+            {%- for work in newest %}{% if loop.index <= 5 %}
+                <li>
+                    <a href="{{ work.url }}">
+                        <img src="{{ work.data.image }}" alt="" width="400" height="400">
+                        <span>{{ work.data.title }}</span>
+                    </a>
+                </li>
+            {%- endif %}{% endfor %}
+            </ul>
+            {#- A second, identical copy makes the scrolling loop seamless.
+                It is hidden from screen readers and keyboard users (aria-hidden + inert). -#}
+            <ul class="new-pieces new-pieces-copy" aria-hidden="true" inert>
+            {%- for work in newest %}{% if loop.index <= 5 %}
+                <li>
+                    <a href="{{ work.url }}">
+                        <img src="{{ work.data.image }}" alt="" width="400" height="400">
+                        <span>{{ work.data.title }}</span>
+                    </a>
+                </li>
+            {%- endif %}{% endfor %}
+            </ul>
+        </div>
+    </div>
+    <p><a href="/works/">See all works</a></p>
 </section>
 
 <section aria-labelledby="browse-heading">

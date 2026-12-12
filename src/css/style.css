@@ -13,22 +13,21 @@ Repo: https://github.com/audreyelizabethf/cse134b-hw3
 
 /* CUSTOM PROPERTIES (at least 4)*/
 :root {
+    /* Color variables*/
     --color-bg: #fff8ee;
     --color-input-bg: #ffffff;
     --color-text: #48273a;
     --color-text2: #484747;
     --color-link: #8a3b62;
     --color-accent: #ffe2eb;
-    /* --color-accent2: #d4e8c1; */
     --color-accent2: #dea3be;
     --color-accent3: #d3e6f7;
     --color-accent4: #e3d9f6;
     --color-focus: #77c6ff;
-
     --color-error: #f94386;
     --color-valid: #6db684;
     
-
+    /* Font Variables*/
     --font-heading: ui-rounded, "Italiana", Georgia, serif;
     --font-body: "Trebuchet MS", "Segoe UI", Helvetica, sans-serif;
 
@@ -183,6 +182,69 @@ button {
     border-radius: 10px;
     padding: 1rem;
     text-align: center;
+}
+
+/* ===== New Pieces marquee (homepage) ===== */
+/* Without JS, or with reduced motion: a normal horizontal scroller */
+.marquee {
+    overflow-x: auto;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+}
+
+.marquee .new-pieces {
+    overflow: visible;
+    padding-right: 1rem;        /* matches the 1rem gap, so the two copies line up exactly */
+}
+
+.new-pieces a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.new-pieces img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.new-pieces-copy {
+    display: none;              /* only needed while animating */
+}
+
+/* JS adds .is-animated only when the visitor hasn't asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+    .marquee.is-animated {
+        overflow: hidden;
+    }
+
+    .marquee.is-animated .new-pieces-copy {
+        display: flex;
+    }
+
+    .marquee.is-animated .marquee-track {
+        animation: marquee-scroll 40s linear infinite;
+    }
+
+    /* Pause on hover, on keyboard focus, or with the Pause button */
+    .marquee.is-animated:hover .marquee-track,
+    .marquee.is-animated:focus-within .marquee-track,
+    .marquee.is-animated.is-paused .marquee-track {
+        animation-play-state: paused;
+    }
+}
+
+/* Slide left by exactly one copy's width, then repeat */
+@keyframes marquee-scroll {
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 #browse-heading + piece-card {
@@ -409,6 +471,39 @@ footer {
 }
 
 /* MEDIA QUERY */
+/* ===== Works collection ===== */
+.works-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.work-card {
+    background-color: var(--color-accent);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.work-card img,
+.work-detail img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.work-detail {
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+.work-medium {
+    font-style: italic;
+}
+
 @media (max-width: 600px) {
 
     h1 {

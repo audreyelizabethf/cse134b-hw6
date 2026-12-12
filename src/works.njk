@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Works
+description: Handmade crochet and ceramics pieces by Audrey Fernandez, with materials and details for each piece.
+---
+<h1>Works</h1>
+<p>Every piece I've made, newest first. Choose one to see its materials, size, and story.</p>
+
+<ul class="works-list">
+{%- for work in collections.works | reverse %}
+    <li class="work-card">
+        <img src="{{ work.data.image }}" alt="" width="400" height="400">
+        <h2><a href="{{ work.url }}">{{ work.data.title }}</a></h2>
+        <p class="work-medium">{{ work.data.medium }}</p>
+        <p>{{ work.data.summary }}</p>
+    </li>
+{%- endfor %}
+</ul>
