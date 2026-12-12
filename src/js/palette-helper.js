@@ -1,7 +1,9 @@
 // <palette-helper>: suggests colors that go with a base color, using The Color API.
 // Attributes: base="#rrggbb" and mode="analogic | monochrome | complement | triad"
+// Events: fires "palette-change" (detail: { base, mode }) whenever its settings change.
+// This file is an ES module: it exports the class and the list of modes.
 
-const MODES = ["analogic", "monochrome", "complement", "triad"];
+export const MODES = ["analogic", "monochrome", "complement", "triad"];
 const HEX_PATTERN = /^#[0-9a-f]{6}$/i;
 const STORAGE_KEY = "palette-helper";
 const TIMEOUT_MS = 8000;
@@ -96,7 +98,7 @@ template.innerHTML = `
   <ul class="swatches" aria-label="Suggested colors"></ul>
 `;
 
-class PaletteHelper extends HTMLElement {
+export class PaletteHelper extends HTMLElement {
   static get observedAttributes() {
     return ["base", "mode"];
   }
@@ -113,16 +115,21 @@ class PaletteHelper extends HTMLElement {
 
     this.ready = false;
     this.controller = null;
+    this.timer = null;
 
-    // Picking a new base color updates the attribute, which triggers a new request
-    this.baseInput.addEventListener("change", () => {
-      this.setAttribute("base", this.baseInput.value);
-    });
+    // Named handlers (not anonymous functions) so disconnectedCallback can remove them
+    this.handleBaseChange = this.handleBaseChange.bind(this);
+    this.handleRetry = this.handleRetry.bind(this);
+  }
 
-    this.retryButton.addEventListener("click", () => {
-      this.loadPalette();
-      this.baseInput.focus();
-    });
+  // Picking a new base color updates the attribute, which triggers a new request
+  handleBaseChange() {
+    this.setAttribute("base", this.baseInput.value);
+  }
+
+  handleRetry() {
+    this.loadPalette();
+    this.baseInput.focus();
   }
 
   // Getters keep invalid attribute values from ever reaching the API
@@ -137,6 +144,9 @@ class PaletteHelper extends HTMLElement {
   }
 
   connectedCallback() {
+    this.baseInput.addEventListener("change", this.handleBaseChange);
+    this.retryButton.addEventListener("click", this.handleRetry);
+
     // Restore the visitor's last choice, if there is one
     const saved = this.loadPreference();
     if (saved) {
@@ -146,11 +156,19 @@ class PaletteHelper extends HTMLElement {
 
     this.baseInput.value = this.base;
     this.ready = true;
+    this.announceChange();
     this.loadPalette();
   }
 
+  // Clean up when removed from the page: listeners, the pending request, and the timer
   disconnectedCallback() {
+    this.baseInput.removeEventListener("change", this.handleBaseChange);
+    this.retryButton.removeEventListener("click", this.handleRetry);
     if (this.controller) this.controller.abort();
+    clearTimeout(this.timer);
+    this.controller = null;
+    this.timer = null;
+    this.ready = false;
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
@@ -159,7 +177,16 @@ class PaletteHelper extends HTMLElement {
 
     if (name === "base") this.baseInput.value = this.base;
     this.savePreference();
+    this.announceChange();
     this.loadPalette();
+  }
+
+  // Custom event so the page (or another component) can react to new settings
+  announceChange() {
+    this.dispatchEvent(new CustomEvent("palette-change", {
+      detail: { base: this.base, mode: this.mode },
+      bubbles: true,
+    }));
   }
 
   loadPreference() {
@@ -190,7 +217,8 @@ class PaletteHelper extends HTMLElement {
     if (this.controller) this.controller.abort();
     const controller = new AbortController();
     this.controller = controller;
-    const timer = setTimeout(() => controller.abort("timeout"), TIMEOUT_MS);
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => controller.abort("timeout"), TIMEOUT_MS);
 
     const base = this.base;
     const mode = this.mode;
@@ -219,7 +247,10 @@ class PaletteHelper extends HTMLElement {
         : error.message;
       this.showStatus(`Couldn't load colors. ${reason}`, "error");
     } finally {
-      clearTimeout(timer);
+      if (this.controller === controller) {
+        clearTimeout(this.timer);
+        this.controller = null; // done with it, let it be garbage collected
+      }
     }
   }
 
@@ -268,16 +299,6 @@ class PaletteHelper extends HTMLElement {
   }
 }
 
-customElements.define("palette-helper", PaletteHelper);
-
-// Page control outside the component: the "Palette style" select sets the observed mode attribute
-const helper = document.querySelector("palette-helper");
-const modeSelect = document.querySelector("#palette-mode");
-
-if (helper && modeSelect) {
-  modeSelect.value = helper.mode; // match any restored preference
-  modeSelect.addEventListener("change", () => {
-    helper.setAttribute("mode", modeSelect.value);
-  });
-  modeSelect.closest(".palette-controls").hidden = false;
+if (!customElements.get("palette-helper")) {
+  customElements.define("palette-helper", PaletteHelper);
 }

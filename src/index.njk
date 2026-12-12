@@ -14,32 +14,32 @@ scripts:
 
     {#- The newest pieces, generated from the Works collection -#}
     {%- set newest = collections.works | reverse %}
-    <div class="marquee">
-        <div class="marquee-track">
+    <pieces-marquee>
+        <marquee-track>
             <ul class="new-pieces">
             {%- for work in newest %}{% if loop.index <= 5 %}
                 <li>
                     <a href="{{ work.url }}">
                         <img src="{{ work.data.image }}" alt="" width="400" height="400">
-                        <span>{{ work.data.title }}</span>
+                        {{ work.data.title }}
                     </a>
                 </li>
             {%- endif %}{% endfor %}
             </ul>
             {#- A second, identical copy makes the scrolling loop seamless.
                 It is hidden from screen readers and keyboard users (aria-hidden + inert). -#}
-            <ul class="new-pieces new-pieces-copy" aria-hidden="true" inert>
+            <ul class="new-pieces" aria-hidden="true" inert>
             {%- for work in newest %}{% if loop.index <= 5 %}
                 <li>
                     <a href="{{ work.url }}">
                         <img src="{{ work.data.image }}" alt="" width="400" height="400">
-                        <span>{{ work.data.title }}</span>
+                        {{ work.data.title }}
                     </a>
                 </li>
             {%- endif %}{% endfor %}
             </ul>
-        </div>
-    </div>
+        </marquee-track>
+    </pieces-marquee>
     <p><a href="/works/">See all works</a></p>
 </section>
 
@@ -47,7 +47,7 @@ scripts:
     <h2 id="browse-heading">Browse my Works</h2>
     <piece-card>
         <h3><a href="/works/">Ceramics &amp; Crochet</a></h3>
-        <p>Wheel-thrown mugs and bowls, plushies, home decor, and wearables</p>
+        <p>Wheel-thrown bowls and dishes, plushies, coasters, and wearables</p>
     </piece-card>
 </section>
 

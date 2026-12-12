@@ -1,6 +1,6 @@
 /* 
 Audrey Elizabeth Fernandez | Audrey's Studio stylesheet
-Repo: https://github.com/audreyelizabethf/cse134b-hw3
+Repo: https://github.com/audreyelizabethf/cse134b-hw6
 */
 
 @font-face {
@@ -24,7 +24,7 @@ Repo: https://github.com/audreyelizabethf/cse134b-hw3
     --color-accent3: #d3e6f7;
     --color-accent4: #e3d9f6;
     --color-focus: #77c6ff;
-    --color-error: #f94386;
+    --color-error: #b8175a;
     --color-valid: #6db684;
     
     /* Font Variables*/
@@ -55,8 +55,8 @@ Repo: https://github.com/audreyelizabethf/cse134b-hw3
 
 #theme-toggle {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
 }
 
 /* TYPOGRAPHY*/
@@ -76,7 +76,7 @@ main {
 
 h1, h2, h3 {
     font-family: var(--font-heading);
-    margin-bottom: 0;
+    margin-block-end: 0;
     font-weight: 400;
     text-align: center;
 }
@@ -87,7 +87,7 @@ h1 {
 
 main > h1, 
 main > section:not(.panel) > h2 {
-    margin-top: 0;
+    margin-block-start: 0;
 }
 
 h2 {
@@ -102,7 +102,7 @@ h1 + p,
 h2 + p, 
 h3 + p {
     text-align: center;
-    margin-top: 0;
+    margin-block-start: 0;
 }
 
 img, video,iframe {
@@ -120,11 +120,37 @@ header {
     position: relative;
 }
 
+/* STICKY HEADER: only when the screen is tall enough */
+@media (min-height: 30rem) {
+    header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 10; /* stay above page content, like the moving marquee */
+    }
+
+    html {
+        /* keep links to #sections and keyboard focus from landing under the header */
+        scroll-padding-block-start: 10rem; /* a little taller than the header (about 7.5rem on desktop, 9.25rem on phones) */
+    }
+}
+
+.site-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.site-name img {
+    width: 3rem;
+    height: 3rem;
+    border: none; /* the logo has its own white outline */
+}
+
 nav ul{
     display: flex;
     justify-content: center;
     list-style: none;
-    gap: 45px;
+    gap: 2.75rem;
     margin: 0;
 }
 
@@ -143,11 +169,12 @@ a {
 }
 
 a:hover {
+    color: var(--color-text); /* link color on accent2 is only 3.5:1; body text is 6.2:1 */
     background-color: var(--color-accent2);
     border-radius: 3px;
 }
 
-a:focus, button:focus, input:focus, textarea:focus {
+a:focus, button:focus, input:focus, textarea:focus, select:focus, summary:focus {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;    
 }
@@ -171,39 +198,54 @@ button {
     overflow-x: auto;
     list-style: none;
     padding: 0;
-    margin-top: 0;
+    margin-block-start: 0;
 }
 
 /* Child combinator: Each <li> directly inside the New Pieces list on the homepage, styled as a card in a horizontal scroller. */
 .new-pieces > li {
     width: 20rem;
     flex-shrink: 0;
-    background-color: var(--color-accent2);
+    background-color: var(--color-accent);
     border-radius: 10px;
     padding: 1rem;
     text-align: center;
 }
 
 /* ===== New Pieces marquee (homepage) ===== */
-/* Without JS, or with reduced motion: a normal horizontal scroller */
-.marquee {
+#marquee-toggle {
+    margin-block-end: 1rem; /* space between the button and the cards */
+}
+
+/* Custom elements are inline by default, so give them a display.
+   Without JS, or with reduced motion: a normal horizontal scroller */
+pieces-marquee {
+    display: block;
     overflow-x: auto;
 }
 
-.marquee-track {
+marquee-track {
     display: flex;
     width: max-content;
 }
 
-.marquee .new-pieces {
+pieces-marquee .new-pieces {
     overflow: visible;
-    padding-right: 1rem;        /* matches the 1rem gap, so the two copies line up exactly */
+    padding-inline-end: 1rem;   /* matches the 1rem gap, so the two copies line up exactly */
 }
 
 .new-pieces a {
     display: block;
     color: inherit;
     text-decoration: none;
+}
+
+/* match the Works cards: the card highlights on hover */
+.new-pieces > li:hover {
+    background-color: var(--color-accent2);
+}
+
+.new-pieces a:hover {
+    background-color: transparent;
 }
 
 .new-pieces img {
@@ -214,28 +256,29 @@ button {
     border-radius: 8px;
 }
 
-.new-pieces-copy {
-    display: none;              /* only needed while animating */
+/* the duplicate list (marked inert) is only needed while animating */
+.new-pieces[inert] {
+    display: none;
 }
 
-/* JS adds .is-animated only when the visitor hasn't asked for reduced motion */
+/* JS sets data-state only when the visitor hasn't asked for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
-    .marquee.is-animated {
+    pieces-marquee[data-state] {
         overflow: hidden;
     }
 
-    .marquee.is-animated .new-pieces-copy {
+    pieces-marquee[data-state] .new-pieces[inert] {
         display: flex;
     }
 
-    .marquee.is-animated .marquee-track {
+    pieces-marquee[data-state] marquee-track {
         animation: marquee-scroll 40s linear infinite;
     }
 
     /* Pause on hover, on keyboard focus, or with the Pause button */
-    .marquee.is-animated:hover .marquee-track,
-    .marquee.is-animated:focus-within .marquee-track,
-    .marquee.is-animated.is-paused .marquee-track {
+    pieces-marquee[data-state]:hover marquee-track,
+    pieces-marquee[data-state]:focus-within marquee-track,
+    pieces-marquee[data-state="paused"] marquee-track {
         animation-play-state: paused;
     }
 }
@@ -248,11 +291,11 @@ button {
 }
 
 #browse-heading + piece-card {
-    margin-top: 0;
+    margin-block-start: 0;
 }
 
 article, section > h2, h3 {
-    margin-top: 0;
+    margin-block-start: 0;
 }
 
 piece-card {
@@ -271,43 +314,19 @@ article {
     border-radius: 10px;
 }
 
-/* Descendant combinator: the detail lists inside each gallery piece card. Removes the bullets so the details read like a label. */
-article ul {
-    list-style: none;
-}
-
-.card-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr; 
-    gap: 1.5rem;
-}
-
 .panel {
     padding: 1.5rem;
     border-radius: 10px;
-    margin-bottom: 1.5rem;
+    margin-block-end: 1.5rem;
 }
 .panel-accent {
     background-color: var(--color-accent);
-}
-.panel-accent2 {
-    background-color: var(--color-accent2)
 }
 .panel-accent3 {
     background-color: var(--color-accent3)
 }
 .panel-accent4 {
     background-color: var(--color-accent4)
-}
-
-fieldset {
-    margin-bottom: 1rem;
-    min-width: 0;
-}
-
-/* Child combinator: each row (div) directly inside a fieldset on the commissions page, spaced apart so fields don't crowd */
-fieldset > div {
-    margin-bottom: 1rem;
 }
 
 input, textarea {
@@ -364,14 +383,14 @@ input, textarea {
 /* Error States for Forms (after user interracts)*/
 .contact-form input:user-invalid,
 .contact-form textarea:user-invalid {
-    border: var(--color-error);
+    border-color: var(--color-error);
     box-shadow: 0 0 0 3px var(--color-error);
 }
 
 /* Valid States for Forms (after user interracts)*/
 .contact-form input:user-valid,
 .contact-form textarea:user-valid {
-    border: var(--color-valid);
+    border-color: var(--color-valid);
     box-shadow: 0 0 0 3px var(--color-valid)
 }
 
@@ -380,7 +399,7 @@ input, textarea {
     font-size: 0.9em;
     margin: 0;
     padding: 0.25em 0.75em;
-    border-left: 4px solid transparent;
+    border-inline-start: 4px solid transparent;
     border-radius: 4px;
 }
 
@@ -394,7 +413,7 @@ input, textarea {
 .info-area.at-limit {
     color: var(--color-link);
     font-weight: bold;
-    border-left-color: var(--color-link);
+    border-inline-start-color: var(--color-link);
     background-color: var(--color-accent);
 }
 
@@ -404,16 +423,53 @@ input, textarea {
 }
 
 .error-area p:not(:empty) {
-  margin-top: 0.5rem;
+  margin-block-start: 0.5rem;
   padding: 0.25em 0.75em;
-  border-left: 4px solid var(--color-error);
+  border-inline-start: 4px solid var(--color-error);
   color: var(--color-error);
   font-weight: bold;
 }
 
+/* ABOUT: market flyer */
+.market-flyer {
+    display: block;
+    margin-inline: auto; /* centers a block element with a set width */
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* COMMISSIONS: one centered column of panels; headings and short
+   paragraphs are centered, lists read from the start edge */
+.commission-section {
+    max-width: 44rem;
+    margin-inline: auto;
+}
+
+.commission-section p {
+    text-align: center;
+}
+
+.commission-section li {
+    text-align: start;
+}
+
+.commission-section summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ABOUT: links to my accounts, no bullets, centered */
+.social-links {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
 /* PALETTE HELPER: theme values passed into the component's shadow DOM */
 palette-helper {
-    --palette-bg: var(--color-accent4);
+    --palette-bg: var(--color-bg);
     --palette-text: var(--color-text);
     --palette-border: var(--color-accent2);
     --palette-input-bg: var(--color-input-bg);
@@ -425,6 +481,11 @@ palette-helper {
 
 .palette-controls select {
     font: inherit;
+    max-width: 100%; /* long option text can't push the page wider than the screen */
+}
+
+audio {
+    max-width: 100%;
 }
 
 /* FUN FACTS */
@@ -440,7 +501,7 @@ fact-panel {
     margin: 1rem auto;
     padding: 1.25rem 1.5rem;
     border-radius: 10px;
-    border-left: 6px solid var(--fact-accent, #8a3b62);
+    border-inline-start: 6px solid var(--fact-accent, #8a3b62);
     background-color: var(--fact-bg, #ffe2eb);
     color: var(--fact-text, #48273a);
     text-align: center;
@@ -486,7 +547,6 @@ footer {
     text-align: center;
 }
 
-/* MEDIA QUERY */
 /* ===== Works collection ===== */
 .works-list {
     list-style: none;
@@ -497,9 +557,50 @@ footer {
 }
 
 .work-card {
+    position: relative; /* the stretched link below covers this box */
     background-color: var(--color-accent);
     border-radius: 10px;
     padding: 1rem;
+}
+
+/* STRETCHED LINK: the title link's ::after covers the whole card, so clicking
+   anywhere on the card opens the piece. The link's name stays just the title. */
+.work-card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+}
+
+.work-card:hover {
+    background-color: var(--color-accent2);
+}
+
+.work-card h2 a:hover {
+    background-color: transparent; /* the whole card highlights instead */
+}
+
+.work-card h2 {
+    line-height: 1.1; /* body text uses 1.6, too airy for a big wrapped title */
+    margin-block-start: 0.75rem; /* the browser default is about 2.5rem at this size */
+}
+
+.work-card img {
+    display: block; /* removes the small gap below inline images */
+}
+
+.work-card h2 a {
+    text-decoration: none; /* the card's hover color and focus ring show it's a link */
+}
+
+/* move the focus ring from the title to the whole card */
+.work-card h2 a:focus {
+    outline: none;
+}
+
+.work-card h2 a:focus::after {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
 }
 
 .work-card img,
@@ -520,10 +621,11 @@ footer {
     font-style: italic;
 }
 
+/* MEDIA QUERY: narrow screens */
 @media (max-width: 600px) {
 
     h1 {
-        font-size: 4rem;   /* adjust until "Commissions" fits at 375px */
+        font-size: clamp(2.75rem, 12vw, 4rem);
     }
 
     article {
@@ -531,14 +633,9 @@ footer {
     }
 
     nav ul {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.5rem;
+        flex-wrap: wrap; /* links wrap onto 2 rows instead of stacking 5 high, so the sticky header stays short */
+        gap: 0.25rem 1rem;
         padding: 0;
-    }
-
-    .card-grid {
-        grid-template-columns: 1fr;
     }
 }
 

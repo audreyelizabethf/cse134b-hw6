@@ -1,30 +1,36 @@
 ---
 layout: base.njk
 title: Commissions
-description: How custom ceramics and crochet commissions work, and how to request one.
-scripts:
+description: How custom crochet commissions work, how to request one, and how ceramics requests work.
+modules:
   - /js/palette-helper.js
+  - /js/commissions.js
 ---
 <h1>Commissions</h1>
 
-<section aria-labelledby="how-heading">
+<section class="panel panel-accent commission-section" aria-labelledby="how-heading">
     <h2 id="how-heading">How it works</h2>
+    <p>I accept <strong>crochet commissions</strong> and would love to work with you to design whatever your heart desires.</p>
     <ol>
         <li><strong>Plan your colors</strong> and the piece you'd like.</li>
         <li><strong>Send me your idea</strong> through the contact form.</li>
         <li><strong>I'll reply by email</strong> with a quote and timeline.</li>
     </ol>
-    <p>TODO: turnaround time and price range.</p>
+    <p><strong>Turnaround:</strong> depends on the request, with a minimum of 1 month, since everything is handmade by me.</p>
 
     <details>
         <summary>View commission terms</summary>
-        <p>TODO: deposit, timeline, cancellations, shipping.</p>
+        <ul>
+            <li>Custom requests require a <strong>50% deposit</strong> before I start.</li>
+            <li><strong>Local pickup is preferred</strong>, at one of my <a href="/about/">upcoming markets</a>.</li>
+            <li>Shipping can be discussed.</li>
+        </ul>
     </details>
 </section>
 
-<section aria-labelledby="colors-heading">
+<section class="panel panel-accent3 commission-section" aria-labelledby="colors-heading">
     <h2 id="colors-heading">Plan your colors</h2>
-    <p>Pick a base color, like your favorite favorite color or the room the piece will live in, and see colors that go with it. Mention the ones you like in your request and we can see what's available!</p>
+    <p>Pick a base color, like your favorite color or the room the piece will live in, and see colors that go with it. Mention the ones you like in your request and we can see what's available in my yarn collection!</p>
 
     <p class="palette-controls" hidden>
         <label for="palette-mode">Palette style</label>
@@ -41,7 +47,12 @@ scripts:
     </palette-helper>
 </section>
 
-<section aria-labelledby="request-heading">
+<section class="panel panel-accent4 commission-section" aria-labelledby="ceramics-heading">
+    <h2 id="ceramics-heading">What about ceramics?</h2>
+    <p>I'm still a beginner in ceramics, so I'm not selling my pottery yet. However, I do accept special requests to inspire my next project!</p>
+</section>
+
+<section class="panel panel-accent commission-section" aria-labelledby="request-heading">
     <h2 id="request-heading">Request a piece</h2>
     <p>Ready to start? <a href="/contact/">Send me your idea</a> and I'll reply by email.</p>
 </section>
