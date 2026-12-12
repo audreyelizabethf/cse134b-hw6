@@ -2,6 +2,8 @@
 layout: base.njk
 title: Commissions
 description: How custom ceramics and crochet commissions work, and how to request one.
+scripts:
+  - /js/palette-helper.js
 ---
 <h1>Commissions</h1>
 
@@ -22,7 +24,21 @@ description: How custom ceramics and crochet commissions work, and how to reques
 
 <section aria-labelledby="colors-heading">
     <h2 id="colors-heading">Plan your colors</h2>
-    <p>The color palette helper will go here in Part 3.</p>
+    <p>Pick a base color, like your favorite favorite color or the room the piece will live in, and see colors that go with it. Mention the ones you like in your request and we can see what's available!</p>
+
+    <p class="palette-controls" hidden>
+        <label for="palette-mode">Palette style</label>
+        <select id="palette-mode">
+            <option value="analogic">Analogic (neighbors on the color wheel)</option>
+            <option value="monochrome">Monochrome (shades of one color)</option>
+            <option value="complement">Complement (opposite colors)</option>
+            <option value="triad">Triad (three evenly spaced colors)</option>
+        </select>
+    </p>
+
+    <palette-helper base="#dea3be" mode="analogic">
+        <p>The palette helper needs JavaScript to load colors. You can still describe your colors in your <a href="/contact/">request</a>, or browse <a href="/works/">past works</a> for ideas.</p>
+    </palette-helper>
 </section>
 
 <section aria-labelledby="request-heading">

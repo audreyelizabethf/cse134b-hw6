@@ -411,6 +411,22 @@ input, textarea {
   font-weight: bold;
 }
 
+/* PALETTE HELPER: theme values passed into the component's shadow DOM */
+palette-helper {
+    --palette-bg: var(--color-accent4);
+    --palette-text: var(--color-text);
+    --palette-border: var(--color-accent2);
+    --palette-input-bg: var(--color-input-bg);
+    --palette-focus: var(--color-focus);
+    --palette-error: var(--color-error);
+    display: block;
+    margin-block: 1rem;
+}
+
+.palette-controls select {
+    font: inherit;
+}
+
 /* FUN FACTS */
 fact-panel {
     --fact-bg: var(--color-accent);
