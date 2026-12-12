@@ -1,6 +1,6 @@
 ---
 title: Graduation Bunny
-summary: A pink bunny plushie dressed for graduation day, with a cap, tassel, and gown.
+summary: A bunny plushie dressed for graduation day, with a cap, tassel, and gown.
 medium: Crochet
 materials: Acrylic yarn, safety eyes, embroidery thread, polyester stuffing
 size: About 8 inches tall
